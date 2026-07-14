@@ -1,0 +1,397 @@
+
+import { useState, useEffect } from "react";
+import { Star, Phone, MessageCircle, Shield, CheckCircle, ChevronLeft, ChevronRight, MapPin, ExternalLink } from "lucide-react";
+
+const reviews = [
+  {
+    name: "Андрей К., г. Оса",
+    text: "Сумма долга 1,2 млн, три кредита, просрочки 8 месяцев. Думал, выхода нет. После консультации подали на судебное банкротство. Юрист сопровождал на каждом шагу. Через 10 месяцев долг полностью списан. Спасибо Екатерине!",
+    stars: 5,
+  },
+  {
+    name: "Ольга М., г. Пермь",
+    text: "Было 3 кредита и микрозайм, общая сумма 620 000. Полгода не могла платить. На консультации разобрали ситуацию — оказалось, подхожу под бесплатное банкротство через МФЦ. Весь долг списан, кредитная история восстанавливается.",
+    stars: 5,
+  },
+  {
+    name: "Сергей В., г. Пермь",
+    text: "После потери работы набрал кредитов почти на 2 млн. Коллекторы звонили каждый день. Екатерина помогла пройти процедуру — сейчас все списано, живу спокойно. Рекомендую всем, кто в долговой яме.",
+    stars: 5,
+  },
+  {
+    name: "Наталья П., г. Оса",
+    text: "Долг 800 000 по двум картам. Платила только проценты, основной долг не уменьшался. После консультации пошли на банкротство через суд. Да, процедура не быстрая, но результат того стоит. Чистый лист.",
+    stars: 4,
+  },
+  {
+    name: "Максим Д., Пермский край",
+    text: "Сомневался до последнего — боялся, что заберут машину и квартиру. На консультации всё объяснили: единственное жильё защищено. Долг 1,5 млн списали. Отдельное спасибо за постбанкротное сопровождение.",
+    stars: 5,
+  },
+];
+
+export default function Landing() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const prevSlide = () => setCurrentSlide((s) => (s === 0 ? reviews.length - 1 : s - 1));
+  const nextSlide = () => setCurrentSlide((s) => (s === reviews.length - 1 ? 0 : s + 1));
+
+  return (
+    <div className="min-h-screen font-sans text-gray-800 bg-[#FDFBF7]">
+      {/* ===== HEADER ===== */}
+      <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center">
+              <Shield className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-sm font-semibold text-blue-600 hidden sm:inline">ЦЕНТР ЗАЩИТЫ ДОЛЖНИКОВ</span>
+          </div>
+          <a
+            href="tel:+79824849939"
+            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-full font-medium text-sm transition shadow-md"
+          >
+            <Phone className="w-4 h-4" />
+            +7 (982) 484-99-39
+          </a>
+        </div>
+      </header>
+
+      {/* ===== HERO ===== */}
+      <section className="max-w-6xl mx-auto px-4 py-12 md:py-20 flex flex-col md:flex-row items-center gap-10">
+        <div className="flex-1 text-center md:text-left">
+          <span className="inline-block bg-yellow-400 text-sm font-semibold px-3 py-1 rounded-full mb-4">
+            ПО ВСЕЙ РФ 🇷🇺
+          </span>
+          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900 mb-4">
+            Свобода от долгов — законно и без стресса
+          </h1>
+          <p className="text-lg text-gray-600 mb-6 max-w-lg mx-auto md:mx-0">
+            Бесплатная консультация юриста. Разберитесь в ситуации за 30 минут и узнайте, можете ли вы списать долги.
+          </p>
+          <div className="flex items-center gap-3 text-sm text-gray-500 mb-6 justify-center md:justify-start">
+            <span className="inline-flex items-center gap-1"><CheckCircle className="w-4 h-4 text-green-600" /> Более 50 клиентов</span>
+            <span className="inline-flex items-center gap-1"><CheckCircle className="w-4 h-4 text-green-600" /> Более 10 млн списано</span>
+            <span className="inline-flex items-center gap-1"><CheckCircle className="w-4 h-4 text-green-600" /> 10 лет опыта</span>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <a href="#cta" className="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-full font-semibold text-base transition shadow-lg">
+              Записаться на консультацию
+            </a>
+            <a href="tel:+79824849939" className="flex items-center justify-center gap-2 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3.5 rounded-full font-semibold text-base transition">
+              <Phone className="w-4 h-4" /> Позвонить
+            </a>
+          </div>
+        </div>
+        <div className="flex-1 flex justify-center">
+          <img
+            src="/api/placeholder/420/520"
+            alt="Екатерина Коробейникова"
+            className="w-full max-w-sm object-cover rounded-2xl shadow-2xl"
+          />
+        </div>
+      </section>
+
+      {/* ===== ABOUT ===== */}
+      <section className="bg-white py-14">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+          <div className="flex-1 flex justify-center">
+            <img
+              src="/api/placeholder/400/460"
+              alt="Екатерина"
+              className="w-full max-w-xs object-cover rounded-2xl shadow-lg"
+            />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Давайте знакомиться, меня зовут Екатерина</h2>
+            <div className="space-y-3 text-gray-600 leading-relaxed">
+              <p>У меня есть семья, основная работа, но я всегда искала способ приносить пользу людям. Пробовала себя в сетевом, флористике, хендмейде — но нашла призвание в том, чтобы помогать людям, попавшим в трудную финансовую ситуацию.</p>
+              <p>Я знаю, как кредиты, просрочки и давление со стороны банков могут загнать в тупик. Но я также знаю: выход есть. И я готова показать вам этот путь.</p>
+            </div>
+            <div className="mt-5 inline-flex items-center gap-3 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
+              <Shield className="w-5 h-5 text-yellow-600" />
+              <span className="text-sm font-medium text-gray-700">Работаю в партнёрстве с «Центр Защиты Должников» — официальная помощь по всей РФ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PROBLEM ===== */}
+      <section className="py-14 max-w-4xl mx-auto px-4 text-center">
+        <h2 className="text-3xl font-bold text-gray-900 mb-8">Знакомая ситуация?</h2>
+        <div className="grid sm:grid-cols-2 gap-5 text-left">
+          {[
+            { emoji: "💳", text: "Несколько кредитов и кредитных карт — платежи растут." },
+            { emoji: "⚠️", text: "Просрочки, звонки из банка, давление коллекторов." },
+            { emoji: "😰", text: "Нервное напряжение, страх, неопределённость." },
+            { emoji: "🔁", text: "Кажется, что это замкнутый круг и выхода нет." },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-3 bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+              <span className="text-2xl">{item.emoji}</span>
+              <p className="text-gray-700">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-lg text-gray-600 font-medium">Вы не одиноки. С этим сталкиваются тысячи людей. И выход — есть.</p>
+      </section>
+
+      {/* ===== SERVICES ===== */}
+      <section className="bg-white py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-gray-900 text-center mb-10">Чем я могу помочь</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              { title: "Бесплатное банкротство через МФЦ", desc: "Проверю, подходите ли вы под условия. Сопровожу весь процесс." },
+              { title: "Судебное банкротство физлиц", desc: "Полное списание долгов через суд. Сопровождение от начала до списания." },
+              { title: "Возврат страховки от банка", desc: "Помогу вернуть деньги за навязанную страховку." },
+              { title: "Постбанкротное сопровождение", desc: "Исправление кредитной истории, поднятие рейтинга." },
+              { title: "Выкуп долгов и реструктуризация", desc: "Снижение долговой нагрузки, переговоры с кредиторами." },
+              { title: "Бесплатная консультация юриста", desc: "Созвон, разбор ситуации, определение перспектив." },
+            ].map((s, i) => (
+              <div key={i} className="bg-[#FDFBF7] rounded-xl p-6 border border-gray-100 hover:shadow-md transition">
+                <h3 className="font-bold text-gray-900 mb-2">{s.title}</h3>
+                <p className="text-sm text-gray-600">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== STEPS ===== */}
+      <section className="py-14 max-w-5xl mx-auto px-4 text-center">
+        <h2 className="text-3xl font-bold text-gray-900 mb-10">Как проходит работа — 4 простых шага</h2>
+        <div className="grid sm:grid-cols-4 gap-6">
+          {[
+            { step: "1", title: "Запишитесь", desc: "Оставьте заявку или напишите мне." },
+            { step: "2", title: "Консультация", desc: "Созвон с юристом, разбор ситуации." },
+            { step: "3", title: "План действий", desc: "Подбираем оптимальное решение." },
+            { step: "4", title: "Списание долга", desc: "Сопровождаю до полного списания." },
+          ].map((s, i) => (
+            <div key={i} className="flex flex-col items-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold">{s.step}</div>
+              <h3 className="font-bold text-gray-900">{s.title}</h3>
+              <p className="text-sm text-gray-600">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== PRICING ===== */}
+      <section className="bg-white py-14">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Сколько это стоит — честно и прозрачно</h2>
+          <div className="grid sm:grid-cols-3 gap-5 mt-8">
+            <div className="bg-[#FDFBF7] rounded-xl p-6 border border-gray-100">
+              <h3 className="text-lg font-bold text-gray-900">Бесплатная консультация</h3>
+              <p className="text-3xl font-extrabold text-green-600 my-3">0 ₽</p>
+              <p className="text-sm text-gray-600">Первичный созвон, разбор, определение перспектив</p>
+            </div>
+            <div className="bg-[#FDFBF7] rounded-xl p-6 border border-gray-100">
+              <h3 className="text-lg font-bold text-gray-900">Банкротство «под ключ»</h3>
+              <p className="text-3xl font-extrabold text-green-600 my-3">от 150 000 ₽</p>
+              <p className="text-sm text-gray-600">Включая все издержки на процедуру</p>
+            </div>
+            <div className="bg-[#FDFBF7] rounded-xl p-6 border border-gray-100">
+              <h3 className="text-lg font-bold text-gray-900">Оплата юриста</h3>
+              <p className="text-3xl font-extrabold text-green-600 my-3">10 000 ₽/мес</p>
+              <p className="text-sm text-gray-600">Ежемесячно, в рамках процедуры</p>
+            </div>
+          </div>
+          <div className="mt-8 inline-flex flex-wrap items-center gap-4 bg-green-50 border border-green-200 rounded-xl px-6 py-4">
+            <CheckCircle className="w-5 h-5 text-green-600" />
+            <span className="text-sm font-medium text-gray-700">Оплата по факту списания. Рассрочка платежа. Гарантии закреплены в договоре.</span>
+          </div>
+          <p className="mt-4 text-xs text-gray-400">Процедура банкротства имеет юридические последствия. Подробности — на консультации.</p>
+        </div>
+      </section>
+
+      {/* ===== GUARANTEES ===== */}
+      <section className="py-14 max-w-4xl mx-auto px-4 text-center">
+        <h2 className="text-3xl font-bold text-gray-900 mb-8">Работаю честно и под защитой договора</h2>
+        <div className="grid sm:grid-cols-2 gap-5 text-left">
+          {[
+            "Гарантия результата закреплена в договоре.",
+            "Оплата по факту списания — вы платите юристу ежемесячно, основной результат оплачивается по факту.",
+            "Работаем в правовом поле, без серых схем.",
+            "Конфиденциальность — ваши данные не передаются третьим лицам.",
+          ].map((g, i) => (
+            <div key={i} className="flex items-start gap-3 bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+              <Shield className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+              <p className="text-gray-700 text-sm">{g}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== REVIEWS ===== */}
+      <section className="bg-white py-14">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-gray-900 text-center mb-2">Отзывы должников</h2>
+          <p className="text-center text-gray-500 mb-8">Реальные истории — результат за апрель</p>
+
+          <div className="relative">
+            {/* Carousel */}
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              >
+                {reviews.map((r, i) => (
+                  <div key={i} className="w-full shrink-0 px-4">
+                    <div className="bg-[#FDFBF7] rounded-2xl p-8 border border-gray-100 shadow-md max-w-lg mx-auto text-center">
+                      <div className="flex justify-center gap-1 mb-3">
+                        {Array.from({ length: 5 }).map((_, s) => (
+                          <Star
+                            key={s}
+                            className={`w-5 h-5 ${s < r.stars ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+                          />
+                        ))}
+                      </div>
+                      <p className="text-gray-700 leading-relaxed mb-5 italic">«{r.text}»</p>
+                      <p className="font-bold text-gray-900">{r.name}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Arrows */}
+            <button
+              onClick={prevSlide}
+              className="absolute top-1/2 -translate-y-1/2 left-0 w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow hover:bg-gray-50 transition"
+            >
+              <ChevronLeft className="w-5 h-5 text-gray-600" />
+            </button>
+            <button
+              onClick={nextSlide}
+              className="absolute top-1/2 -translate-y-1/2 right-0 w-10 h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow hover:bg-gray-50 transition"
+            >
+              <ChevronRight className="w-5 h-5 text-gray-600" />
+            </button>
+          </div>
+
+          {/* Dots */}
+          <div className="flex justify-center gap-2 mt-6">
+            {reviews.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentSlide(i)}
+                className={`w-2.5 h-2.5 rounded-full transition ${i === currentSlide ? "bg-blue-600" : "bg-gray-300"}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ ===== */}
+      <section className="py-14 max-w-3xl mx-auto px-4">
+        <h2 className="text-3xl font-bold text-gray-900 text-center mb-10">Частые вопросы</h2>
+        <div className="space-y-3">
+          {[
+            { q: "Подхожу ли я под бесплатное банкротство через МФЦ?", a: "Узнаем на консультации. Есть критерии по сумме долга и имуществу." },
+            { q: "Сколько длится процедура?", a: "В среднем — 1 год. Зависит от загруженности суда и конкретной ситуации." },
+            { q: "Заберут ли у меня квартиру или машину?", a: "Единственное жильё защищено законом. Остальное обсуждается на консультации." },
+            { q: "Что будет с кредитной историей?", a: "После списания — постбанкротное сопровождение: исправление истории и поднятие рейтинга." },
+            { q: "Можно ли списать долги, если я официально работаю?", a: "Да. Каждую ситуацию разбираем индивидуально." },
+          ].map((faq, i) => (
+            <details key={i} className="bg-white rounded-xl border border-gray-100 shadow-sm group">
+              <summary className="px-6 py-4 font-medium text-gray-900 cursor-pointer hover:text-blue-600 transition">{faq.q}</summary>
+              <p className="px-6 pb-4 text-gray-600 text-sm">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== CTA ===== */}
+      <section id="cta" className="bg-blue-600 py-14">
+        <div className="max-w-3xl mx-auto px-4 text-center text-white">
+          <h2 className="text-3xl font-bold mb-4">Не ждите, пока долги станут ещё больше</h2>
+          <p className="text-blue-100 mb-8 max-w-lg mx-auto">
+            Запишитесь на бесплатную консультацию прямо сейчас. Это ни к чему вас не обязывает — мы просто разберём вашу ситуацию и честно скажем, есть ли перспектива списания.
+          </p>
+
+          {/* Form */}
+          <div className="bg-white rounded-2xl p-6 max-w-md mx-auto shadow-xl">
+            <div className="flex flex-col gap-3">
+              <input
+                type="text"
+                placeholder="Ваше имя"
+                className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 text-sm focus:outline-none focus:border-blue-400"
+              />
+              <input
+                type="tel"
+                placeholder="+7 (___) ___-__-__"
+                className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 text-sm focus:outline-none focus:border-blue-400"
+              />
+              <button className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition text-base shadow-md">
+                Записаться на консультацию
+              </button>
+            </div>
+            <p className="text-xs text-gray-400 mt-3">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="tel:+79824849939" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full font-medium transition">
+              <Phone className="w-4 h-4" /> +7 (982) 484-99-39
+            </a>
+            <a href="#" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full font-medium transition">
+              <MessageCircle className="w-4 h-4" /> Написать в WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FOOTER ===== */}
+      <footer className="bg-gray-900 text-gray-300 py-10">
+        <div className="max-w-6xl mx-auto px-4 grid sm:grid-cols-3 gap-8">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Shield className="w-5 h-5 text-blue-400" />
+              <span className="text-white font-semibold text-sm">ЦЕНТР ЗАЩИТЫ ДОЛЖНИКОВ</span>
+            </div>
+            <p className="text-xs text-gray-400">Екатерина Коробейникова — специалист по списанию долгов и банкротству физических лиц.</p>
+          </div>
+          <div>
+            <h4 className="text-white font-semibold mb-3 text-sm">Контакты</h4>
+            <div className="space-y-1.5 text-sm">
+              <p className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-gray-400" /> +7 (982) 484-99-39</p>
+              <p className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-gray-400" /> г. Оса, ул. Богомягкова, 18</p>
+              <p className="flex items-center gap-1.5"><ExternalLink className="w-3.5 h-3.5 text-gray-400" /> vk.com/club230120345</p>
+            </div>
+          </div>
+          <div>
+            <h4 className="text-white font-semibold mb-3 text-sm">Записаться</h4>
+            <a href="#" className="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-full text-sm font-medium transition mb-3">
+              Запись на консультацию
+            </a>
+            <p className="text-xs text-gray-500">Не является публичной офертой. Банкротство имеет юридические последствия — подробности на консультации.</p>
+          </div>
+        </div>
+        <div className="text-center text-xs text-gray-500 mt-8 border-t border-gray-800 pt-6 max-w-6xl mx-auto px-4">
+          © 2024 Екатерина Коробейникова. Все права защищены.
+        </div>
+      </footer>
+
+      {/* Mobile fixed CTA */}
+      {isMobile && (
+        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 flex gap-2 z-50">
+          <a href="tel:+79824849939" className="flex-1 flex items-center justify-center gap-2 bg-green-600 text-white py-3 rounded-full font-semibold text-sm shadow-lg">
+            <Phone className="w-4 h-4" /> Позвонить
+          </a>
+          <a href="#cta" className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-full font-semibold text-sm shadow-lg">
+            <MessageCircle className="w-4 h-4" /> Записаться
+          </a>
+        </div>
+      )}
+      {isMobile && <div className="h-16" />}
+    </div>
+  );
+}
